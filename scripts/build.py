@@ -77,7 +77,7 @@ def funnel(t):
         w=max(0.5,math.log10(v+1)/mx*100) if v else 0.5
         if n>0: out+=f'<div class="conv">↓ {pct(v,st[n-1][2])}</div>'
         out+=f'<div class="row"><div class="lab">{a}{f"<small>{s}</small>" if s else ""}</div><div><div class="bar" style="width:{w:.1f}%"></div></div><div class="num">{v:,}</div></div>'
-    return out+'</div><p class="note">Bar length on a log scale. Step rates: ad shown {pct(t["i"],t["s"])} of searches, clicked {pct(t["k"],t["i"])} of the time, {pct(t["l"],t["k"])} of clicks became a lead, {pct(t["c"],t["l"])} of leads contacted, {pct(t["q"],t["c"])} of contacted quoted.</p>'
+    return out+f'</div><p class="note">Bar length on a log scale. Step rates: ad shown {pct(t["i"],t["s"])} of searches, clicked {pct(t["k"],t["i"])} of the time, {pct(t["l"],t["k"])} of clicks became a lead, {pct(t["c"],t["l"])} of leads contacted, {pct(t["q"],t["c"])} of contacted quoted.</p>'
 def daily(keys,title):
     dates=[d.strftime('%m-%d') for d in alldays]
     W,H,P=1000,220,30; bw=(W-2*P)/len(dates)
